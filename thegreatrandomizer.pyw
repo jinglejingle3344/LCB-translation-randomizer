@@ -23,6 +23,7 @@ if not (platform in ('linux', 'win32')):
 randomizeNames = tk.IntVar(wtf,value=1)
 namis = ('teller', 'title','name')
 dementia = tk.IntVar(wtf,value=0)
+censorship = tk.IntVar(wtf,value=0)
 trySimilarSize = tk.IntVar(wtf,value=0)
 topick = tk.StringVar(wtf,value='1')
 topickSizes = tk.StringVar(wtf,value='50~150')
@@ -87,6 +88,12 @@ def obfuscate(v):
         nv+=i if (randint(1, 10) <= 6) else '🤣'
     return nv
 
+def epstein(v: str):
+    nv = ''
+    for word in v.split():
+        nv += word+' ' if (randint(1, 10) <= 6) else '■'*len(word)+' '
+    return nv
+
 def harvestValues(obj): #crawl object for matching keys (fields), put into vals
     if type(obj) is dict:
         obj1 = obj.items()
@@ -145,6 +152,7 @@ def pickVal(original, i, recurse=1): #the value picker
     else:
         v = original
     if dementia.get() and i in namis: v = obfuscate(v)
+    if censorship.get(): v = epstein(v)
     v = applyMarkup(v, applySize.get(), applyColor.get())
     return v
 
@@ -327,6 +335,7 @@ tk.Button(wtf, text='Scramble values in working dir using values from ^', comman
 tk.Button(wtf, text='Update Lang configs (to not have to select the doohickey)', command=updconf).grid()
 tk.Button(wtf, background="green", text='Dude i dont fucking care (complete every step at once; use this if you dont plan on messing with the above and below)', command=alloem).grid()
 tk.Checkbutton(wtf, text='Dementia', variable=dementia).grid()
+tk.Checkbutton(wtf, text='Epstein Files', variable=censorship).grid()
 tk.Checkbutton(wtf, text='Randomize Names', variable=randomizeNames).grid()
 #tk.Checkbutton(wtf, text='Delete harvested values from memory after use (being placed into a random field).\nOnly triggers on the final random string (relevant if u bother with the thing below).\nSet to false if it randomly stops working one time.', variable=delv).grid()
 tk.Label(wtf, text='How many times to add a random string to the field?\nSeparate 2 numbers with ~ to make it random (like 2~5)').grid()
