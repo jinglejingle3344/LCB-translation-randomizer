@@ -91,7 +91,7 @@ def obfuscate(v):
 def epstein(v: str):
     nv = ''
     for word in v.split():
-        nv += word+' ' if (randint(1, 10) <= 6) else '■'*len(word)+' '
+        nv += word+' ' if (randint(1, 10) <= 6) else '<color=#000000>■</color>'*len(word)+' '
     return nv
 
 def harvestValues(obj): #crawl object for matching keys (fields), put into vals
