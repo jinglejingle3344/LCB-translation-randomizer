@@ -154,6 +154,8 @@ def pickVal(original, i, recurse=1): #the value picker
     if dementia.get() and i in namis: v = obfuscate(v)
     if censorship.get(): v = epstein(v)
     v = applyMarkup(v, applySize.get(), applyColor.get())
+    if not (randomizeText.get() or topick.get() == '1'):
+        v += '\n'
     return v
 
 def scrambleValues(obj): #crawl object for matching keys (fields), grab and remove valid values from vals, 
