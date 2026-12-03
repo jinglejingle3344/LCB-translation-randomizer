@@ -105,23 +105,26 @@ def harvestValues(obj): #crawl object for matching keys (fields), put into vals
 
 def applyMarkup(string, size, color):
     if not (size or color): return string
-    string1 = string
-    if colorWords.get():
-        string1 = string.split()
     sizes = list(map(int, topickSizes.get().split('~')))
-    newstr = ''
-    for char in string1:
-        if char == ' ': 
-            newstr+=char
-            continue
-        toadd = char
-        if (not "<size" in string) and size:
-            toadd = "<size="+str(randint(min(sizes),max(sizes)))+"%>"+toadd+"</size>"
-        if (not "<color" in string) and color:
-            toadd = "<color="+choice(colors)+">"+toadd+"</color>"
-        newstr+=toadd
-        if colorWords.get(): newstr+=' '
-    return newstr
+    smin, smax = min(sizes), max(sizes)
+    need_size = size and ('<size' not in string)
+    need_color = color and ('<color' not in string)
+
+    def wrap(t):
+        if need_size:
+            t = '<size=' + str(randint(smin, smax)) + '%>' + t + '</size>'
+        if need_color:
+            t = '<color=' + choice(colors) + '>' + t + '</color>'
+        return t
+
+    if colorWords.get():
+        return ' '.join(wrap(w) if w else w for w in string.split(' '))
+
+    out = []
+    for ch in string:
+        out.append(ch if ch == ' ' else wrap(ch))
+    return ''.join(out)
+
 
 def pickVal(original, i, recurse=1): #the value picker
     vlen = len(vals)
